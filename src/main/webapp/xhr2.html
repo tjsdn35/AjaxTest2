@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+   <h2>비동기로 데이터 가져오기</h2>
+   <p>비동기방식</p>
+   <button id="btn1">Get Data</button>
+   <div id="div1"></div>
+   
+   <script>
+   const btn1El = document.querySelector('#btn1')
+   const div1El = document.querySelector('#div1')
+   btn1El.addEventListener('click', function() {
+	   // 1. xhr 객체를 준비
+	   const xhr = new XMLHttpRequest();
+	   
+	   // 2. 주소를 준비
+	   let loc = '/data/data.html'
+	   
+	   // ready상태가 바뀌면
+	   // readyState
+	   // 0: new XMLHttpRequest()
+	   // 1: open 
+	   // 2: send
+	   // 3: data의 첫번째 조각이 도착했을때
+	   // 4: 모든 data 도착
+	   xhr.onreadystatechange = function() {
+		   if (xhr.readyState == 4 ) {
+			   if (xhr.status == 200) {
+				   div1El.innerHTML = xhr.responseText;
+			   }else {
+				   alert('서버오류')
+			   }
+		   }
+	   }
+	   
+	   // 3. data 요청을 준비 : GET
+	   // false : 동기호출, true : 비동기 호출
+		xhr.open('GET', loc, true);
+	   
+	   // 4. 서버를 호출한다 data 요청
+	   xhr.send();
+	   
+   })
+
+   
+   </script>
+</body>
+</html>
