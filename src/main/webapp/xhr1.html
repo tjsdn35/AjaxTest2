@@ -5,38 +5,46 @@
 <title>Insert title here</title>
 </head>
 <body>
-   <h2>비동기로 데이터 가져오기</h2>
-   <p>동기방식</p>
-   <a href="http://localhost:8080/AjaxTest2/SendData?name=태훈이&age=22">Hi</a><br>
-   <a href="http://localhost:8080/AjaxTest2/data/data.json">html</a><br>
-   <button id="btn1">Get Data</button>
-   <div id="div1"></div>
-   
-   <script>
-   const btn1El = document.querySelector('#btn1')
-   const div1El = document.querySelector('#div1')
-   btn1El.addEventListener('click', function() {
-	   // 1. xhr 객체를 준비
-	   const xhr = new XMLHttpRequest();
-	   
-	   // 2. 주소를 준비
-	   let loc = '/data/data.html'
-	   
-	   // 3. data 요청을 준비 : GET
-	   // false : 동기호출, true : 비동기 호출
-		xhr.open('GET', loc, false);
-	   
-	   // 4. 서버를 호출한다 data 요청
-	   xhr.send();
-	   
-	   //5. 받은 데이터를 처리
-	   let result = xhr.responseText;
-	   // alert(result)
-	   div1El.innerHTML = result;
-	   
-   })
-
-   
-   </script>
+  <h2>서버에서 데이터 가져오기</h2>  
+  <p>동기방식</p>
+  <a href="http://localhost:8080/AjaxTest2/SendData?name=태훈이&age=22">Hi</a><br>
+  <a href="http://localhost:8080/AjaxTest2/data/data.json">html</a><br>
+ 
+  <button id="btn1">Get Data</button>
+  <div id="div1"></div>
+  
+  <script>
+    const  btn1El  =  document.querySelector('#btn1')
+    const  div1El  =  document.querySelector('#div1')
+    btn1El.addEventListener('click', function() {
+    	//1. xhr 객체를 준비
+    	const  xhr  = new XMLHttpRequest();
+    	// 2. 주소를 준비
+    	let    loc  = '/data/data.html'
+    	// 3. data  요청을 준비 : GET
+    	// false : 동기호출, true : 비동기 호출
+    	xhr.open('GET', loc, false)
+    	// 4. 서버를 호출한다 data 요청
+    	xhr.send();
+    	// 5. 받은 데이터를 처리
+    	console.log(xhr);
+    	let result = xhr.responseText;
+    	//alert(result)
+    	div1El.innerHTML = result;
+    	console.log('아무거나')
+    	
+    })
+  
+  </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+

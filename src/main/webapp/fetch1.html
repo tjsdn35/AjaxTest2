@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style>
+  ul { 
+     border:1px solid blue;
+     border-radius : 10px;
+  	 width:300px;
+  	 float:left;
+  	 margin:20px;
+  	 padding:20px;
+  }
+  li  {margin:10px}
+</style>
+</head>
+<body>
+  <h2>fetch Ajax(banilla js)</h2>
+  <button>Get Data</button>
+  <div id="div1"></div>
+  
+  <script>
+    const  btn1El  = document.querySelector('button')
+    const  div1El  = document.querySelector('#div1')
+    //let    loc     = '/data/data.html'
+    let    loc     = '/data/data.json'
+    btn1El.addEventListener('click', function() {    	
+    	fetch( loc )
+    	 //.then( response => response.text() )
+    	 .then( response => response.json() )
+    	 .then((data) => {
+    		 console.log(data)
+    		 div1El.innerHTML = makeHtml1(data);
+    	 })
+    	 .catch(error => console.log(error) );
+    })
+    
+    function makeHtml1(data) {
+    	let html = '';
+    	data.dataList.forEach( function(item, i) {
+    		html +=  '<ul>'
+    		html +=  '<li>' + item.name     + '</li>'
+    		html +=  '<li>' + item.language + '</li>'
+    		html +=  '<li>' + item.age      + '</li>'
+    		html +=  '</ul>'
+    	})
+    	return  html;
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script src="https://code.jquery.com/jquery.min.js"></script>
+<script>
+  $(function() {
+	  $('button').on('click', function() {
+		  //alert('click')
+		  let  loc  = '/data/data.html'
+		  // $.ajax(), $.get(), $.getJSON(), $.post(), $.load()
+		  $.ajax( {
+			  url  : loc,
+			  data : {name : '손흥민'},
+			  method : 'GET'
+		  })
+		  .done(function( result ) {
+			  $('#div1').html(result)
+		  })
+		  .fail(function(error) {
+			  console.log(error)
+		  })
+	  })
+  })
+</script>
+</head>
+<body>
+  <h2>JQuery Ajax</h2>
+  <button>Get Data</button>
+  <div id="div1"></div>
+</body>
+</html>
+
+
+
+
+
